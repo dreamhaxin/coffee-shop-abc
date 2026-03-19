@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ร้านกาแฟ ABC | Coffee Shop ABC</title>
+    <meta name="description" content="ร้านกาแฟ ABC - กาแฟคุณภาพดี บรรยากาศอบอุ่น ในเชียงใหม่">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            200: '#eaddd7',
+                            300: '#e0cec7',
+                            400: '#d2bab0',
+                            500: '#a07e6f',
+                            600: '#816151',
+                            700: '#674c40',
+                            800: '#4a362e',
+                            900: '#3d2c26',
+                        },
+                        cream: {
+                            50: '#fefdfb',
+                            100: '#fdf8f0',
+                            200: '#faf0e1',
+                            300: '#f5e4c9',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { font-family: 'Prompt', sans-serif; }
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(74, 54, 46, 0.85) 0%, rgba(129, 97, 81, 0.75) 100%);
+        }
+        .coffee-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a07e6f' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(129, 97, 81, 0.2);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #816151 0%, #674c40 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(129, 97, 81, 0.4);
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-coffee-900">
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="/" class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-coffee-600 to-coffee-800 rounded-full flex items-center justify-center">
+                        <span class="text-white text-2xl">☕</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-coffee-900">ร้านกาแฟ ABC</h1>
+                        <p class="text-xs text-coffee-600">Coffee Shop ABC</p>
+                    </div>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/" class="text-coffee-700 hover:text-coffee-900 font-medium transition">หน้าแรก</a>
+                    <a href="/menu" class="text-coffee-700 hover:text-coffee-900 font-medium transition">เมนู / Menu</a>
+                    <a href="/booking" class="text-coffee-700 hover:text-coffee-900 font-medium transition">จองโต๊ะ / Book</a>
+                    <a href="/contact" class="text-coffee-700 hover:text-coffee-900 font-medium transition">ติดต่อ / Contact</a>
+                    <a href="/booking" class="btn-primary text-white px-6 py-2.5 rounded-full font-medium">
+                        จองโต๊ะ
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-coffee-800 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-coffee-100">
+            <div class="px-4 py-4 space-y-3">
+                <a href="/" class="block py-2 text-coffee-700 font-medium">หน้าแรก / Home</a>
+                <a href="/menu" class="block py-2 text-coffee-700 font-medium">เมนู / Menu</a>
+                <a href="/booking" class="block py-2 text-coffee-700 font-medium">จองโต๊ะ / Book</a>
+                <a href="/contact" class="block py-2 text-coffee-700 font-medium">ติดต่อ / Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-br from-coffee-900/90 via-coffee-800/80 to-coffee-700/70 z-10"></div>
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1920&q=80" 
+                 alt="Coffee Shop" 
+                 class="w-full h-full object-cover">
+        </div>
+        
+        <!-- Content -->
+        <div class="relative z-20 text-center px-4 max-w-5xl mx-auto fade-in">
+            <div class="inline-block mb-6 px-6 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20">
+                <span class="text-cream-100 text-sm">☕ เปิดให้บริการทุกวัน 7:00 - 21:00</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                ร้านกาแฟ ABC
+                <span class="block text-3xl md:text-4xl font-light mt-2 text-cream-200">Coffee Shop ABC</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-cream-100 mb-4 max-w-2xl mx-auto">
+                กาแฟคุณภาพดี · บรรยากาศอบอุ่น · ใจกลางเชียงใหม่
+            </p>
+            <p class="text-lg text-cream-200/80 mb-10 max-w-2xl mx-auto">
+                Premium Coffee · Cozy Atmosphere · Heart of Chiang Mai
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/menu" class="bg-white text-coffee-800 px-8 py-4 rounded-full font-semibold hover:bg-cream-100 transition shadow-lg">
+                    ดูเมนู / View Menu
+                </a>
+                <a href="/booking" class="bg-coffee-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-coffee-700 transition shadow-lg border border-coffee-500">
+                    จองโต๊ะ / Book a Table
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 animate-bounce">
+            <i class="fas fa-chevron-down text-white text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 coffee-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg text-center card-hover">
+                    <div class="w-16 h-16 bg-coffee-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-coffee text-coffee-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-coffee-900 mb-2">กาแฟคุณภาพ</h3>
+                    <p class="text-coffee-600">Premium Quality</p>
+                    <p class="text-gray-600 mt-2 text-sm">คัดสรรเมล็ดกาแฟอย่างดีจากแหล่งปลูกชั้นเลิศ</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg text-center card-hover">
+                    <div class="w-16 h-16 bg-coffee-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-heart text-coffee-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-coffee-900 mb-2">บริการด้วยใจ</h3>
+                    <p class="text-coffee-600">Heartfelt Service</p>
+                    <p class="text-gray-600 mt-2 text-sm">ทีมงานมืออาชีพ พร้อมดูแลทุกท่านเสมือนครอบครัว</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg text-center card-hover">
+                    <div class="w-16 h-16 bg-coffee-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-wifi text-coffee-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-coffee-900 mb-2">Wi-Fi ฟรี</h3>
+                    <p class="text-coffee-600">Free Wi-Fi</p>
+                    <p class="text-gray-600 mt-2 text-sm">พื้นที่ทำงานสะดวกสบาย อินเทอร์เน็ตความเร็วสูง</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-coffee-200 rounded-full opacity-50"></div>
+                    <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-coffee-300 rounded-full opacity-30"></div>
+                    <img src="https://images.unsplash.com/photo-1442512595367-42736f9e51f9?w=800&q=80" 
+                         alt="Coffee Making" 
+                         class="relative rounded-2xl shadow-2xl w-full">
+                </div>
+                <div>
+                    <span class="text-coffee-600 font-semibold tracking-wide">เกี่ยวกับเรา / About Us</span>
+                    <h2 class="text-4xl font-bold text-coffee-900 mt-2 mb-6">
+                        ร้านกาแฟที่เป็นมากกว่ากาแฟ
+                        <span class="block text-2xl font-normal text-coffee-600 mt-2">More Than Just Coffee</span>
+                    </h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        ร้านกาแฟ ABC ก่อตั้งขึ้นด้วยความรักและหลงใหลในกาแฟ เราคัดสรรเมล็ดกาแฟ Arabica 
+                        คุณภาพสูงจากดอยช้าง จังหวัดเชียงใหม่ ผ่านกรรมวิธีคั่วอย่างพิถีพิถัน
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Founded with passion and love for coffee, we carefully select premium Arabica beans 
+                        from Doi Chang, Chiang Mai, roasted to perfection.
+                    </p>
+                    <div class="grid grid-cols-3 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-coffee-700">5+</div>
+                            <div class="text-sm text-gray-500">ปีประสบการณ์<br>Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-coffee-700">50+</div>
+                            <div class="text-sm text-gray-500">เมนูเครื่องดื่ม<br>Drink Menu</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-coffee-700">10k+</div>
+                            <div class="text-sm text-gray-500">ลูกค้าประจำ<br>Regular Customers</div>
+                        </div>
+                    </div>
+                    <a href="/contact" class="btn-primary text-white px-8 py-3 rounded-full inline-block font-medium">
+                        ติดต่อเรา / Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Preview Section -->
+    <section class="py-20 bg-coffee-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-coffee-600 font-semibold tracking-wide">เมนูยอดนิยม / Popular Menu</span>
+                <h2 class="text-4xl font-bold text-coffee-900 mt-2">ลองชิมสิ่งที่อร่อยที่สุด</h2>
+                <p class="text-xl text-coffee-600 mt-2">Taste the Best We Offer</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="popularMenu">
+                <!-- Menu items will be loaded by JavaScript -->
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="/menu" class="inline-flex items-center space-x-2 text-coffee-700 font-semibold hover:text-coffee-900 transition">
+                    <span>ดูเมนูทั้งหมด / View Full Menu</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking CTA Section -->
+    <section class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-coffee-800">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1920&q=80" 
+                 alt="Coffee Shop Interior" 
+                 class="w-full h-full object-cover opacity-30">
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                จองโต๊ะล่วงหน้า
+                <span class="block text-2xl md:text-3xl font-light mt-2 text-cream-200">Reserve Your Table</span>
+            </h2>
+            <p class="text-xl text-cream-100 mb-8">
+                หลีกเลี่ยงการรอคอย จองโต๊ะกับเราวันนี้<br>
+                Avoid the wait, book your table today
+            </p>
+            <a href="/booking" class="bg-white text-coffee-800 px-10 py-4 rounded-full font-bold text-lg hover:bg-cream-100 transition shadow-lg inline-flex items-center space-x-2">
+                <i class="fas fa-calendar-check"></i>
+                <span>จองโต๊ะตอนนี้ / Book Now</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <span class="text-coffee-600 font-semibold tracking-wide">ติดต่อเรา / Contact</span>
+                    <h2 class="text-4xl font-bold text-coffee-900 mt-2 mb-6">
+                        มาเยี่ยมเรา
+                        <span class="block text-2xl font-normal text-coffee-600 mt-2">Visit Us</span>
+                    </h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-coffee-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-coffee-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-coffee-900">ที่อยู่ / Address</h4>
+                                <p class="text-gray-600">123 ถนนนิมมานเหมินทร์ ซอย 5<br>ต.สุเทพ อ.เมือง จ.เชียงใหม่ 50200</p>
+                                <p class="text-gray-500 text-sm mt-1">123 Nimmanhaemin Soi 5, Chiang Mai</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-coffee-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-coffee-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-coffee-900">เวลาทำการ / Hours</h4>
+                                <p class="text-gray-600">จันทร์ - อาทิตย์ / Mon - Sun<br>07:00 - 21:00 น.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-coffee-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-coffee-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-coffee-900">โทรศัพท์ / Phone</h4>
+                                <p class="text-gray-600">081-234-5678</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-coffee-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fab fa-line text-coffee-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-coffee-900">LINE Official</h4>
+                                <p class="text-gray-600">@coffeeshopabc</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="mt-8">
+                        <h4 class="font-semibold text-coffee-900 mb-4">ติดตามเรา / Follow Us</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-coffee-100 rounded-full flex items-center justify-center hover:bg-coffee-200 transition">
+                                <i class="fab fa-facebook-f text-coffee-600"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-coffee-100 rounded-full flex items-center justify-center hover:bg-coffee-200 transition">
+                                <i class="fab fa-instagram text-coffee-600"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-coffee-100 rounded-full flex items-center justify-center hover:bg-coffee-200 transition">
+                                <i class="fab fa-tiktok text-coffee-600"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Map Placeholder -->
+                <div class="bg-coffee-100 rounded-2xl overflow-hidden h-96 lg:h-auto relative">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3777.2418106211516!2d98.9573!3d18.7953!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30da3a4b5d7e0f8f%3A0x3c8f3c8f3c8f3c8f!2sNimman%20Chiang%20Mai!5e0!3m2!1sen!2sth!4v1234567890"
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy"
+                        class="absolute inset-0">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-coffee-900 text-cream-100 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-coffee-700 rounded-full flex items-center justify-center">
+                            <span class="text-xl">☕</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold">ร้านกาแฟ ABC</h3>
+                            <p class="text-xs text-coffee-300">Coffee Shop ABC</p>
+                        </div>
+                    </div>
+                    <p class="text-coffee-200 text-sm mb-4 max-w-md">
+                        กาแฟคุณภาพดี บรรยากาศอบอุ่น ใจกลางเชียงใหม่<br>
+                        Premium coffee, cozy atmosphere, heart of Chiang Mai
+                    </p>
+                    <p class="text-coffee-300 text-xs">
+                        © 2024 ร้านกาแฟ ABC. All rights reserved.<br>
+                        Built with ❤️ by Dream's Vibe Coding Agency
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">ลิงก์ด่วน / Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-coffee-200">
+                        <li><a href="/" class="hover:text-white transition">หน้าแรก / Home</a></li>
+                        <li><a href="/menu" class="hover:text-white transition">เมนู / Menu</a></li>
+                        <li><a href="/booking" class="hover:text-white transition">จองโต๊ะ / Book</a></li>
+                        <li><a href="/contact" class="hover:text-white transition">ติดต่อ / Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">ติดต่อ / Contact</h4>
+                    <ul class="space-y-2 text-sm text-coffee-200">
+                        <li><i class="fas fa-phone mr-2"></i>081-234-5678</li>
+                        <li><i class="fas fa-envelope mr-2"></i>hello@coffeeshopabc.com</li>
+                        <li><i class="fab fa-line mr-2"></i>@coffeeshopabc</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        // Load popular menu items
+        async function loadPopularMenu() {
+            try {
+                const response = await fetch('/api/menu');
+                const data = await response.json();
+                
+                // Get first 4 items from different categories
+                const popularItems = [];
+                data.categories.forEach(cat => {
+                    if (cat.items[0]) {
+                        popularItems.push({ ...cat.items[0], category: cat.nameTh });
+                    }
+                });
+
+                const container = document.getElementById('popularMenu');
+                container.innerHTML = popularItems.map(item => `
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+                        <div class="h-48 bg-gradient-to-br from-coffee-200 to-coffee-300 flex items-center justify-center">
+                            <span class="text-6xl">${getCategoryEmoji(item.category)}</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs text-coffee-500 font-medium">${item.category}</span>
+                            <h3 class="text-lg font-bold text-coffee-900 mt-1">${item.nameTh}</h3>
+                            <p class="text-sm text-coffee-600">${item.nameEn}</p>
+                            <p class="text-gray-500 text-sm mt-2 line-clamp-2">${item.descriptionTh}</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-2xl font-bold text-coffee-700">฿${item.price}</span>
+                                <a href="/menu" class="text-coffee-600 hover:text-coffee-800 text-sm font-medium">
+                                    ดูเพิ่มเติม →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading menu:', error);
+            }
+        }
+
+        function getCategoryEmoji(category) {
+            const emojis = {
+                'กาแฟ': '☕',
+                'ชา': '🍵',
+                'เบเกอรี่': '🥐',
+                'เมนูพิเศษ': '✨'
+            };
+            return emojis[category] || '☕';
+        }
+
+        // Load menu on page load
+        loadPopularMenu();
+    </script>
+</body>
+</html>

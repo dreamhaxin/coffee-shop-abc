@@ -1,0 +1,196 @@
+{
+  "categories": [
+    {
+      "id": "coffee",
+      "nameTh": "กาแฟ",
+      "nameEn": "Coffee",
+      "icon": "☕",
+      "items": [
+        {
+          "id": "c1",
+          "nameTh": "เอสเปรสโซ่",
+          "nameEn": "Espresso",
+          "descriptionTh": "กาแฟเข้มข้น รสชาติกลมกล่อม",
+          "descriptionEn": "Rich and intense single shot espresso",
+          "price": 65,
+          "image": "espresso.jpg",
+          "tags": ["hot"]
+        },
+        {
+          "id": "c2",
+          "nameTh": "อเมริกาโน่",
+          "nameEn": "Americano",
+          "descriptionTh": "เอสเปรสโซ่ผสมน้ำร้อน รสชาตินุ่มนวล",
+          "descriptionEn": "Espresso with hot water, smooth and mellow",
+          "price": 70,
+          "image": "americano.jpg",
+          "tags": ["hot", "iced"]
+        },
+        {
+          "id": "c3",
+          "nameTh": "ลาเต้",
+          "nameEn": "Caffè Latte",
+          "descriptionTh": "เอสเปรสโซ่ผสมนมสดร้อน ฟองนมเนียนนุ่ม",
+          "descriptionEn": "Espresso with steamed milk and silky foam",
+          "price": 85,
+          "image": "latte.jpg",
+          "tags": ["hot", "iced"]
+        },
+        {
+          "id": "c4",
+          "nameTh": "คาปูชิโน่",
+          "nameEn": "Cappuccino",
+          "descriptionTh": "เอสเปรสโซ่ นมร้อน และฟองนมหนานุ่ม",
+          "descriptionEn": "Equal parts espresso, steamed milk, and foam",
+          "price": 85,
+          "image": "cappuccino.jpg",
+          "tags": ["hot"]
+        },
+        {
+          "id": "c5",
+          "nameTh": "มอคค่า",
+          "nameEn": "Caffè Mocha",
+          "descriptionTh": "เอสเปรสโซ่ผสมช็อกโกแลตและนมร้อน",
+          "descriptionEn": "Espresso with chocolate and steamed milk",
+          "price": 95,
+          "image": "mocha.jpg",
+          "tags": ["hot", "iced"]
+        },
+        {
+          "id": "c6",
+          "nameTh": "คาราเมล มัคคิอาโต",
+          "nameEn": "Caramel Macchiato",
+          "descriptionTh": "ลาเต้ราดซอสคาราเมลหวานหอม",
+          "descriptionEn": "Latte with vanilla and caramel drizzle",
+          "price": 100,
+          "image": "caramel-macchiato.jpg",
+          "tags": ["hot", "iced"]
+        }
+      ]
+    },
+    {
+      "id": "tea",
+      "nameTh": "ชา",
+      "nameEn": "Tea",
+      "icon": "🍵",
+      "items": [
+        {
+          "id": "t1",
+          "nameTh": "ชาเขียว",
+          "nameEn": "Green Tea",
+          "descriptionTh": "ชาเขียวญี่ปุ่นแท้ รสชาติสดชื่น",
+          "descriptionEn": "Authentic Japanese green tea, refreshing taste",
+          "price": 75,
+          "image": "green-tea.jpg",
+          "tags": ["hot", "iced"]
+        },
+        {
+          "id": "t2",
+          "nameTh": "ชาอังกฤษ",
+          "nameEn": "Earl Grey Tea",
+          "descriptionTh": "ชาดำอังกฤษผสมกลิ่นเบอกามอต",
+          "descriptionEn": "Classic black tea with bergamot aroma",
+          "price": 75,
+          "image": "earl-grey.jpg",
+          "tags": ["hot", "iced"]
+        },
+        {
+          "id": "t3",
+          "nameTh": "ชาไทย",
+          "nameEn": "Thai Milk Tea",
+          "descriptionTh": "ชาอัสสัมผสมนมข้นหวาน รสชาติเข้มข้น",
+          "descriptionEn": "Strong Assam tea with sweetened condensed milk",
+          "price": 70,
+          "image": "thai-tea.jpg",
+          "tags": ["iced"]
+        },
+        {
+          "id": "t4",
+          "nameTh": "ชามะนาว",
+          "nameEn": "Lemon Tea",
+          "descriptionTh": "ชาดำผสมน้ำมะนาวสด สดชื่น",
+          "descriptionEn": "Black tea with fresh lemon, refreshing",
+          "price": 70,
+          "image": "lemon-tea.jpg",
+          "tags": ["hot", "iced"]
+        }
+      ]
+    },
+    {
+      "id": "bakery",
+      "nameTh": "เบเกอรี่",
+      "nameEn": "Bakery",
+      "icon": "🥐",
+      "items": [
+        {
+          "id": "b1",
+          "nameTh": "ครัวซองต์เนยสด",
+          "nameEn": "Butter Croissant",
+          "descriptionTh": "ครัวซองต์กรอบนอกนุ่มใน เนยแท้ 100%",
+          "descriptionEn": "Flaky, buttery layers, 100% real butter",
+          "price": 65,
+          "image": "croissant.jpg",
+          "tags": []
+        },
+        {
+          "id": "b2",
+          "nameTh": "ช็อกโกแลตมัฟฟิน",
+          "nameEn": "Chocolate Muffin",
+          "descriptionTh": "มัฟฟินช็อกโกแลตหนึบหนับ ชิ้นใหญ่",
+          "descriptionEn": "Rich, moist chocolate chip muffin",
+          "price": 70,
+          "image": "muffin.jpg",
+          "tags": []
+        },
+        {
+          "id": "b3",
+          "nameTh": "เค้กชีสสตรอว์เบอร์รี่",
+          "nameEn": "Strawberry Cheesecake",
+          "descriptionTh": "ชีสเค้กนุ่มละมุน ท็อปปิ้งสตรอว์เบอร์รี่สด",
+          "descriptionEn": "Creamy cheesecake topped with fresh strawberries",
+          "price": 120,
+          "image": "cheesecake.jpg",
+          "tags": []
+        },
+        {
+          "id": "b4",
+          "nameTh": "ทาร์ตไข่",
+          "nameEn": "Egg Tart",
+          "descriptionTh": "ทาร์ตไข่ฮ่องกง เนื้อเนียนนุ่ม กรอบอร่อย",
+          "descriptionEn": "Hong Kong style egg tart, silky custard in flaky pastry",
+          "price": 55,
+          "image": "egg-tart.jpg",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "special",
+      "nameTh": "เมนูพิเศษ",
+      "nameEn": "Specials",
+      "icon": "✨",
+      "items": [
+        {
+          "id": "s1",
+          "nameTh": "น้ำมะพร้าวอเมริกาโน่",
+          "nameEn": "Coconut Americano",
+          "descriptionTh": "เอสเปรสโซ่ผสมน้ำมะพร้าวสด สูตรพิเศษร้านเรา",
+          "descriptionEn": "Our signature - espresso with fresh coconut water",
+          "price": 110,
+          "image": "coconut-americano.jpg",
+          "tags": ["iced", "signature"]
+        },
+        {
+          "id": "s2",
+          "nameTh": "ดริปกาแฟเย็น",
+          "nameEn": "Cold Brew",
+          "descriptionTh": "กาแฟสกัดเย็น 12 ชั่วโมง รสชาติหวานธรรมชาติ",
+          "descriptionEn": "12-hour cold brew, naturally sweet and smooth",
+          "price": 120,
+          "image": "cold-brew.jpg",
+          "tags": ["iced", "signature"]
+        }
+      ]
+    }
+  ]
+}

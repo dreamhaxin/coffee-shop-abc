@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จองโต๊ะ / Booking | ร้านกาแฟ ABC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            200: '#eaddd7',
+                            300: '#e0cec7',
+                            400: '#d2bab0',
+                            500: '#a07e6f',
+                            600: '#816151',
+                            700: '#674c40',
+                            800: '#4a362e',
+                            900: '#3d2c26',
+                        },
+                        cream: {
+                            50: '#fefdfb',
+                            100: '#fdf8f0',
+                            200: '#faf0e1',
+                            300: '#f5e4c9',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { font-family: 'Prompt', sans-serif; }
+        .coffee-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a07e6f' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .table-option {
+            transition: all 0.3s ease;
+        }
+        .table-option:hover {
+            border-color: #816151;
+            background-color: #fdf8f6;
+        }
+        .table-option.selected {
+            border-color: #816151;
+            background-color: #f2e8e5;
+            box-shadow: 0 0 0 3px rgba(129, 97, 81, 0.2);
+        }
+        .input-field {
+            transition: all 0.3s ease;
+        }
+        .input-field:focus {
+            border-color: #816151;
+            box-shadow: 0 0 0 3px rgba(129, 97, 81, 0.1);
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #816151 0%, #674c40 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(129, 97, 81, 0.4);
+        }
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .success-checkmark {
+            animation: checkmark 0.5s ease-in-out;
+        }
+        @keyframes checkmark {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-coffee-900">
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="/" class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-coffee-600 to-coffee-800 rounded-full flex items-center justify-center">
+                        <span class="text-white text-2xl">☕</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-coffee-900">ร้านกาแฟ ABC</h1>
+                        <p class="text-xs text-coffee-600">Coffee Shop ABC</p>
+                    </div>
+                </a>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/" class="text-coffee-700 hover:text-coffee-900 font-medium transition">หน้าแรก</a>
+                    <a href="/menu" class="text-coffee-700 hover:text-coffee-900 font-medium transition">เมนู / Menu</a>
+                    <a href="/booking" class="text-coffee-900 font-semibold transition">จองโต๊ะ / Book</a>
+                    <a href="/contact" class="text-coffee-700 hover:text-coffee-900 font-medium transition">ติดต่อ / Contact</a>
+                    <a href="/booking" class="bg-gradient-to-r from-coffee-600 to-coffee-700 text-white px-6 py-2.5 rounded-full font-medium">จองโต๊ะ</a>
+                </div>
+                
+                <button id="mobileMenuBtn" class="md:hidden text-coffee-800 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-coffee-100">
+            <div class="px-4 py-4 space-y-3">
+                <a href="/" class="block py-2 text-coffee-700 font-medium">หน้าแรก / Home</a>
+                <a href="/menu" class="block py-2 text-coffee-700 font-medium">เมนู / Menu</a>
+                <a href="/booking" class="block py-2 text-coffee-900 font-medium">จองโต๊ะ / Book</a>
+                <a href="/contact" class="block py-2 text-coffee-700 font-medium">ติดต่อ / Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="pt-32 pb-12 bg-gradient-to-br from-coffee-800 to-coffee-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">จองโต๊ะล่วงหน้า</h1>
+            <p class="text-xl text-cream-200">Reserve Your Table</p>
+            <p class="mt-4 text-cream-100 max-w-2xl mx-auto">หลีกเลี่ยงการรอคอย จองโต๊ะกับเราได้ง่ายๆ<br>Avoid the wait, book your table easily with us</p>
+        </div>
+    </header>
+
+    <!-- Booking Content -->
+    <main class="py-16 coffee-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Booking Form -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-2xl shadow-lg p-8">
+                        <h2 class="text-2xl font-bold text-coffee-900 mb-2">กรอกข้อมูลการจอง</h2>
+                        <p class="text-coffee-600 mb-8">Booking Information</p>
+                        
+                        <form id="bookingForm" class="space-y-6">
+                            <!-- Name & Phone -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-coffee-700 mb-2">
+                                        ชื่อ-นามสกุล / Full Name *
+                                    </label>
+                                    <input type="text" name="name" required
+                                           class="input-field w-full px-4 py-3 border border-coffee-200 rounded-xl focus:outline-none"
+                                           placeholder="ชื่อของคุณ">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-coffee-700 mb-2">
+                                        เบอร์โทรศัพท์ / Phone *
+                                    </label>
+                                    <input type="tel" name="phone" required
+                                           class="input-field w-full px-4 py-3 border border-coffee-200 rounded-xl focus:outline-none"
+                                           placeholder="081-234-5678">
+                                </div>
+                            </div>
+                            
+                            <!-- Email -->
+                            <div>
+                                <label class="block text-sm font-medium text-coffee-700 mb-2">
+                                    อีเมล / Email (optional)
+                                </label>
+                                <input type="email" name="email"
+                                       class="input-field w-full px-4 py-3 border border-coffee-200 rounded-xl focus:outline-none"
+                                       placeholder="your@email.com">
+                            </div>
+                            
+                            <!-- Date & Time -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-coffee-700 mb-2">
+                                        วันที่ / Date *
+                                    </label>
+                                    <input type="date" name="date" required
+                                           class="input-field w-full px-4 py-3 border border-coffee-200 rounded-xl focus:outline-none"
+                                           min="">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-coffee-700 mb-2">
+                                        เวลา / Time *
+                                    </label>
+                                    <select name="time" required
+                                            class="input-field w-full px-4 py-3 border border-coffee-200 rounded-xl focus:outline-none bg-white">
+                                        <option value="">เลือกเวลา / Select time</option>
+                                        <option value="07:00">07:00</option>
+                                        <option value="08:00">08:00</option>
+                                        <option value="09:00">09:00</option>
+                                        <option value="10:00">10:00</option>
+                                        <option value="11:00">11:00</option>
+                                        <option value="12:00">12:00</option>
+                                        <option value="13:00">13:00</option>
+                                        <option value="14:00">14:00</option>
+                                        <option value="15:00">15:00</option>
+                                        <option value="16:00">16:00</option>
+                                        <option value="17:00">17:00</option>
+                                        <option value="18:00">18:00</option>
+                                        <option value="19:00">19:00</option>
+                                        <option value="20:00">20:00</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- Number of Guests -->
+                            <div>
+                                <label class="block text-sm font-medium text-coffee-700 mb-2">
+                                    จำนวนลูกค้า / Number of Guests *
+                                </label>
+                                <div class="flex flex-wrap gap-3">
+                                    <label class="table-option cursor-pointer border-2 border-coffee-200 rounded-xl px-6 py-3 flex items-center space-x-2">
+                                        <input type="radio" name="guests" value="1" class="hidden" required>
+                                        <i class="fas fa-user"></i>
+                                        <span>1 ท่าน</span>
+                                    </label>
+                                    
+                                    <label class="table-option cursor-pointer border-2 border-coffee-200 rounded-xl px-6 py-3 flex items-center space-x-2">
+                                        <input type="radio" name="guests" value="2" class="hidden">
+                                        <i class="fas fa-user-friends"></i>
+                                        <span>2 ท่าน</span>
+                                    </label>
+                                    
+                                    <label class="table-option cursor-pointer border-2 border-coffee-200 rounded-xl px-6 py-3 flex items-center space-x-2">
+                                        <input type="radio" name="guests" value="3" class="hidden">
+                                        <i class="fas fa-users"></i>
+                                        <span>3 ท่าน</span>
+                                    </label>
+                                    
+                                    <label class="table-option cursor-pointer border-2 border-coffee-200 rounded-xl px-6 py-3 flex items-center space-x-2">
+                                        <input type="radio" name="guests" value="4" class="hidden">
+                                        <i class="fas fa-users"></i>
+                                        <span>4 ท่าน</span>
+                                    </label>
+                                    
+                                    <label class="table-option cursor-pointer border-2 border-coffee-200 rounded-xl px-6 py-3 flex items-center space-x-2">
+                                        <input type="radio" name="guests" value="5" class="hidden">
+                                        <i class="fas fa-users"></i>
+                                        <span>5+ ท่าน</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Table Preference -->
+                            <div>
+                                <label class="block text-sm font-medium text-coffee-700 mb-2">
+                                    ประเภทโต๊ะ / Table Preference
+                                </label>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <label class="table-option cursor-pointer border-2 border-coffee-200 rounded-xl p-4 text-center">
+                                        <input type="radio" name="tablePreference" value="indoor" class="hidden" checked>
+                                        <i class="fas fa-couch text-2xl text-coffee-400 mb-2"></i>
+                                        <div class="font-medium">ในห้อง</div>
+                                        <div class="text-xs text-gray-500">Indoor</div>
+                                    </label>
+                                    
+                                    <label class="table-option cursor-pointer border-2 border-coffee-200 rounded-xl p-4 text-center">
+                                        <input type="radio" name="tablePreference" value="outdoor" class="hidden">
+                                        <i class="fas fa-umbrella text-2xl text-coffee-400 mb-2"></i>
+                                        <div class="font-medium">นอกห้อง</div>
+                                        <div class="text-xs text-gray-500">Outdoor</div>
+                                    </label>
+                                    
+                                    <label class="table-option cursor-pointer border-2 border-coffee-200 rounded-xl p-4 text-center">
+                                        <input type="radio" name="tablePreference" value="no-preference" class="hidden">
+                                        <i class="fas fa-random text-2xl text-coffee-400 mb-2"></i>
+                                        <div class="font-medium">ไม่ระบุ</div>
+                                        <div class="text-xs text-gray-500">No Preference</div>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Special Requests -->
+                            <div>
+                                <label class="block text-sm font-medium text-coffee-700 mb-2">
+                                    ความต้องการพิเศษ / Special Requests
+                                </label>
+                                <textarea name="specialRequests" rows="3"
+                                          class="input-field w-full px-4 py-3 border border-coffee-200 rounded-xl focus:outline-none resize-none"
+                                          placeholder="เช่น โต๊ะใกล้หน้าต่าง, วันเกิด, ฯลฯ / e.g. window seat, birthday, etc."></textarea>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <button type="submit" id="submitBtn" 
+                                    class="btn-submit w-full text-white py-4 rounded-xl font-bold text-lg">
+                                <span id="btnText">ยืนยันการจอง / Confirm Booking</span>
+                                <span id="btnLoading" class="hidden">
+                                    <i class="fas fa-spinner fa-spin mr-2"></i>กำลังดำเนินการ...
+                                </span>
+                            </button>
+                        </form>
+                        
+                        <!-- Success Message -->
+                        <div id="successMessage" class="hidden text-center py-8">
+                            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 success-checkmark">
+                                <i class="fas fa-check text-3xl text-green-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-coffee-900 mb-2">จองสำเร็จ! / Booking Confirmed!</h3>
+                            <p class="text-gray-600 mb-6">เราจะติดต่อกลับเพื่อยืนยันการจองโดยเร็วที่สุด<br>We will contact you to confirm your reservation soon.</p>
+                            <p class="text-sm text-coffee-600 mb-6">
+                                หมายเลขการจอง / Booking ID: <span id="bookingId" class="font-mono font-bold"></span>
+                            </p>
+                            <button onclick="resetForm()" class="text-coffee-600 hover:text-coffee-800 font-medium">
+                                จองเพิ่ม / Make Another Booking
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sidebar Info -->
+                <div class="space-y-6">
+                    <!-- Opening Hours -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-lg font-bold text-coffee-900 mb-4">
+                            <i class="fas fa-clock mr-2"></i>เวลาทำการ / Hours
+                        </h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">จันทร์ - ศุกร์ / Mon - Fri</span>
+                                <span class="font-medium">07:00 - 21:00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">เสาร์ - อาทิตย์ / Sat - Sun</span>
+                                <span class="font-medium">08:00 - 22:00</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Info -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-lg font-bold text-coffee-900 mb-4">
+                            <i class="fas fa-info-circle mr-2"></i>ข้อมูลติดต่อ / Contact Info
+                        </h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-phone text-coffee-400 mt-1"></i>
+                                <span>081-234-5678</span>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-envelope text-coffee-400 mt-1"></i>
+                                <span>hello@coffeeshopabc.com</span>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <i class="fab fa-line text-coffee-400 mt-1"></i>
+                                <span>@coffeeshopabc</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Notes -->
+                    <div class="bg-coffee-50 rounded-2xl p-6 border border-coffee-200">
+                        <h3 class="text-lg font-bold text-coffee-900 mb-4">
+                            <i class="fas fa-exclamation-circle mr-2"></i>หมายเหตุ / Notes
+                        </h3>
+                        <ul class="space-y-2 text-sm text-coffee-700">
+                            <li>• กรุณามาก่อนเวลา 15 นาที</li>
+                            <li>• เก็บโต๊ะไว้ 15 นาทีหลังเวลาจอง</li>
+                            <li>• สามารถยกเลิกได้โดยโทรแจ้ง</li>
+                            <li>• รองรับสูงสุด 10 ท่าน/โต๊ะ</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-coffee-900 text-cream-100 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-coffee-700 rounded-full flex items-center justify-center">
+                            <span class="text-xl">☕</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold">ร้านกาแฟ ABC</h3>
+                            <p class="text-xs text-coffee-300">Coffee Shop ABC</p>
+                        </div>
+                    </div>
+                    <p class="text-coffee-200 text-sm mb-4">กาแฟคุณภาพดี บรรยากาศอบอุ่น ใจกลางเชียงใหม่</p>
+                    <p class="text-coffee-300 text-xs">© 2024 ร้านกาแฟ ABC. Built by Dream's Vibe Coding Agency</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">ลิงก์ / Links</h4>
+                    <ul class="space-y-2 text-sm text-coffee-200">
+                        <li><a href="/" class="hover:text-white">หน้าแรก</a></li>
+                        <li><a href="/menu" class="hover:text-white">เมนู</a></li>
+                        <li><a href="/booking" class="hover:text-white">จองโต๊ะ</a></li>
+                        <li><a href="/contact" class="hover:text-white">ติดต่อ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">ติดต่อ / Contact</h4>
+                    <ul class="space-y-2 text-sm text-coffee-200">
+                        <li><i class="fas fa-phone mr-2"></i>081-234-5678</li>
+                        <li><i class="fab fa-line mr-2"></i>@coffeeshopabc</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.querySelector('input[name="date"]').min = today;
+
+        // Radio button styling
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Remove selected class from all siblings
+                const name = this.name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+                    r.closest('.table-option').classList.remove('selected');
+                });
+                // Add selected class to current
+                this.closest('.table-option').classList.add('selected');
+            });
+        });
+
+        // Form submission
+        document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const btnLoading = document.getElementById('btnLoading');
+            
+            // Show loading
+            submitBtn.disabled = true;
+            btnText.classList.add('hidden');
+            btnLoading.classList.remove('hidden');
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            try {
+                const response = await fetch('/api/booking', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Show success message
+                    document.getElementById('bookingForm').classList.add('hidden');
+                    document.getElementById('successMessage').classList.remove('hidden');
+                    document.getElementById('bookingId').textContent = result.bookingId.substring(0, 8).toUpperCase();
+                } else {
+                    alert(result.message);
+                }
+            } catch (error) {
+                console.error('Booking error:', error);
+                alert('เกิดข้อผิดพลาด กรุณาลองใหม่ / An error occurred, please try again');
+            } finally {
+                submitBtn.disabled = false;
+                btnText.classList.remove('hidden');
+                btnLoading.classList.add('hidden');
+            }
+        });
+
+        function resetForm() {
+            document.getElementById('bookingForm').reset();
+            document.querySelectorAll('.table-option').forEach(el => el.classList.remove('selected'));
+            document.getElementById('bookingForm').classList.remove('hidden');
+            document.getElementById('successMessage').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

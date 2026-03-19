@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เมนู / Menu | ร้านกาแฟ ABC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            200: '#eaddd7',
+                            300: '#e0cec7',
+                            400: '#d2bab0',
+                            500: '#a07e6f',
+                            600: '#816151',
+                            700: '#674c40',
+                            800: '#4a362e',
+                            900: '#3d2c26',
+                        },
+                        cream: {
+                            50: '#fefdfb',
+                            100: '#fdf8f0',
+                            200: '#faf0e1',
+                            300: '#f5e4c9',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { font-family: 'Prompt', sans-serif; }
+        .coffee-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a07e6f' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .menu-card {
+            transition: all 0.3s ease;
+        }
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(129, 97, 81, 0.15);
+        }
+        .category-tab {
+            transition: all 0.3s ease;
+        }
+        .category-tab.active {
+            background: linear-gradient(135deg, #816151 0%, #674c40 100%);
+            color: white;
+        }
+        .category-tab:not(.active):hover {
+            background-color: #f2e8e5;
+        }
+        .tag-hot { background: #fee2e2; color: #991b1b; }
+        .tag-iced { background: #dbeafe; color: #1e40af; }
+        .tag-signature { background: #fef3c7; color: #92400e; }
+    </style>
+</head>
+<body class="bg-cream-50 text-coffee-900">
+    
+    <!-- Navigation (same as index) -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="/" class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-coffee-600 to-coffee-800 rounded-full flex items-center justify-center">
+                        <span class="text-white text-2xl">☕</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-coffee-900">ร้านกาแฟ ABC</h1>
+                        <p class="text-xs text-coffee-600">Coffee Shop ABC</p>
+                    </div>
+                </a>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/" class="text-coffee-700 hover:text-coffee-900 font-medium transition">หน้าแรก</a>
+                    <a href="/menu" class="text-coffee-900 font-semibold transition">เมนู / Menu</a>
+                    <a href="/booking" class="text-coffee-700 hover:text-coffee-900 font-medium transition">จองโต๊ะ / Book</a>
+                    <a href="/contact" class="text-coffee-700 hover:text-coffee-900 font-medium transition">ติดต่อ / Contact</a>
+                    <a href="/booking" class="bg-gradient-to-r from-coffee-600 to-coffee-700 text-white px-6 py-2.5 rounded-full font-medium hover:shadow-lg transition">จองโต๊ะ</a>
+                </div>
+                
+                <button id="mobileMenuBtn" class="md:hidden text-coffee-800 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-coffee-100">
+            <div class="px-4 py-4 space-y-3">
+                <a href="/" class="block py-2 text-coffee-700 font-medium">หน้าแรก / Home</a>
+                <a href="/menu" class="block py-2 text-coffee-900 font-medium">เมนู / Menu</a>
+                <a href="/booking" class="block py-2 text-coffee-700 font-medium">จองโต๊ะ / Book</a>
+                <a href="/contact" class="block py-2 text-coffee-700 font-medium">ติดต่อ / Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="pt-32 pb-12 bg-gradient-to-br from-coffee-800 to-coffee-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">เมนูของเรา</h1>
+            <p class="text-xl text-cream-200">Our Menu</p>
+            <p class="mt-4 text-cream-100 max-w-2xl mx-auto">คัดสรรวัตถุดิบอย่างดี ทุกแก้วคือความใส่ใจ<br>Carefully selected ingredients, every cup made with love</p>
+        </div>
+    </header>
+
+    <!-- Menu Content -->
+    <main class="py-16 coffee-pattern min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12" id="categoryTabs">
+                <!-- Tabs will be loaded by JavaScript -->
+            </div>
+            
+            <!-- Menu Grid -->
+            <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Items will be loaded by JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-coffee-900 text-cream-100 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-coffee-700 rounded-full flex items-center justify-center">
+                            <span class="text-xl">☕</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold">ร้านกาแฟ ABC</h3>
+                            <p class="text-xs text-coffee-300">Coffee Shop ABC</p>
+                        </div>
+                    </div>
+                    <p class="text-coffee-200 text-sm mb-4">กาแฟคุณภาพดี บรรยากาศอบอุ่น ใจกลางเชียงใหม่</p>
+                    <p class="text-coffee-300 text-xs">© 2024 ร้านกาแฟ ABC. Built by Dream's Vibe Coding Agency</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">ลิงก์ / Links</h4>
+                    <ul class="space-y-2 text-sm text-coffee-200">
+                        <li><a href="/" class="hover:text-white">หน้าแรก</a></li>
+                        <li><a href="/menu" class="hover:text-white">เมนู</a></li>
+                        <li><a href="/booking" class="hover:text-white">จองโต๊ะ</a></li>
+                        <li><a href="/contact" class="hover:text-white">ติดต่อ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">ติดต่อ / Contact</h4>
+                    <ul class="space-y-2 text-sm text-coffee-200">
+                        <li><i class="fas fa-phone mr-2"></i>081-234-5678</li>
+                        <li><i class="fab fa-line mr-2"></i>@coffeeshopabc</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let menuData = null;
+        let currentCategory = 'all';
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Load menu data
+        async function loadMenu() {
+            try {
+                const response = await fetch('/api/menu');
+                menuData = await response.json();
+                renderCategoryTabs();
+                renderMenuItems();
+            } catch (error) {
+                console.error('Error loading menu:', error);
+                document.getElementById('menuGrid').innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <p class="text-red-500">ไม่สามารถโหลดเมนูได้ / Failed to load menu</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Render category tabs
+        function renderCategoryTabs() {
+            const tabsContainer = document.getElementById('categoryTabs');
+            
+            let tabsHTML = `
+                <button onclick="filterCategory('all')" 
+                        class="category-tab px-6 py-3 rounded-full font-medium ${currentCategory === 'all' ? 'active' : 'bg-white text-coffee-700 shadow-sm'}"
+                        data-category="all">
+                    ทั้งหมด / All
+                </button>
+            `;
+            
+            menuData.categories.forEach(cat => {
+                tabsHTML += `
+                    <button onclick="filterCategory('${cat.id}')" 
+                            class="category-tab px-6 py-3 rounded-full font-medium ${currentCategory === cat.id ? 'active' : 'bg-white text-coffee-700 shadow-sm'}"
+                            data-category="${cat.id}">
+                        ${cat.icon} ${cat.nameTh} / ${cat.nameEn}
+                    </button>
+                `;
+            });
+            
+            tabsContainer.innerHTML = tabsHTML;
+        }
+
+        // Filter by category
+        function filterCategory(categoryId) {
+            currentCategory = categoryId;
+            renderCategoryTabs();
+            renderMenuItems();
+        }
+
+        // Render menu items
+        function renderMenuItems() {
+            const grid = document.getElementById('menuGrid');
+            let items = [];
+            
+            if (currentCategory === 'all') {
+                menuData.categories.forEach(cat => {
+                    cat.items.forEach(item => {
+                        items.push({ ...item, categoryName: cat.nameTh });
+                    });
+                });
+            } else {
+                const category = menuData.categories.find(c => c.id === currentCategory);
+                if (category) {
+                    items = category.items.map(item => ({ ...item, categoryName: category.nameTh }));
+                }
+            }
+
+            if (items.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <p class="text-gray-500">ไม่มีรายการในกลุ่มนี้ / No items in this category</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = items.map(item => `
+                <div class="menu-card bg-white rounded-2xl shadow-md overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-coffee-100 to-coffee-200 flex items-center justify-center relative">
+                        <span class="text-7xl">${getCategoryIcon(item.categoryName)}</span>
+                        ${item.tags.includes('signature') ? '<span class="absolute top-3 right-3 bg-yellow-400 text-yellow-900 text-xs px-2 py-1 rounded-full font-bold">Signature</span>' : ''}
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs text-coffee-500 font-medium bg-coffee-50 px-2 py-1 rounded">${item.categoryName}</span>
+                            <div class="flex gap-1">
+                                ${item.tags.map(tag => `
+                                    <span class="text-xs px-2 py-1 rounded-full tag-${tag}">${tag === 'hot' ? 'ร้อน' : tag === 'iced' ? 'เย็น' : tag}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-xl font-bold text-coffee-900">${item.nameTh}</h3>
+                        <p class="text-coffee-600 font-medium">${item.nameEn}</p>
+                        <p class="text-gray-500 text-sm mt-2">${item.descriptionTh}</p>
+                        <p class="text-gray-400 text-xs mt-1">${item.descriptionEn}</p>
+                        
+                        <div class="mt-4 pt-4 border-t border-coffee-100 flex justify-between items-center">
+                            <span class="text-2xl font-bold text-coffee-700">฿${item.price}</span>
+                            <button onclick="addToOrder('${item.id}')" class="bg-coffee-600 text-white px-4 py-2 rounded-full text-sm hover:bg-coffee-700 transition">
+                                <i class="fas fa-plus mr-1"></i> สั่ง / Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getCategoryIcon(category) {
+            const icons = {
+                'กาแฟ': '☕',
+                'ชา': '🍵',
+                'เบเกอรี่': '🥐',
+                'เมนูพิเศษ': '✨'
+            };
+            return icons[category] || '☕';
+        }
+
+        function addToOrder(itemId) {
+            // For demo purposes - would integrate with cart system
+            alert('เพิ่มลงตะกร้าแล้ว! / Added to cart!\n\nหมายเหตุ: ระบบสั่งซื้อออนไลน์พร้อมใช้งานเร็วๆ นี้\n(Online ordering coming soon)');
+        }
+
+        // Load menu on page load
+        loadMenu();
+    </script>
+</body>
+</html>
